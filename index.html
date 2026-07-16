@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>لیست ملزومات و نیازمندی‌های روز تصویربرداری - مسابقه tahleague</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+            line-height: 1.8;
+            font-size: 10pt;
+        }
+        
+        .container {
+            padding: 30px 40px;
+            position: relative;
+        }
+        
+        .glow-bg {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+        }
+        
+        .glow-bg-right {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+        }
+        
+        header {
+            position: relative;
+            z-index: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-area h2 {
+            margin: 0;
+            font-size: 14pt;
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background: linear-gradient(to left, #ffffff, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-area span {
+            font-size: 7.5pt;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-top: 2px;
+        }
+        
+        .doc-type {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 8pt;
+            font-weight: bold;
+        }
+        
+        .hero {
+            position: relative;
+            z-index: 1;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 16pt;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            font-weight: bold;
+        }
+        
+        .meta-info {
+            font-size: 9pt;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .meta-info span strong {
+            color: #f87171;
+        }
+        
+        .intro-text {
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 3px solid #ef4444;
+            padding: 12px 18px;
+            border-radius: 0 6px 6px 0;
+            font-size: 9.5pt;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+        
+        .card {
+            position: relative;
+            z-index: 1;
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 8px;
+        }
+        
+        .card-num {
+            background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10pt;
+            margin-left: 10px;
+        }
+        
+        .card-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #ffffff;
+        }
+        
+        ul {
+            margin: 0;
+            padding-right: 34px;
+            list-style-type: none;
+        }
+        
+        li {
+            position: relative;
+            margin-bottom: 12px;
+            font-size: 9.5pt;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+        
+        li::before {
+            content: "✦";
+            position: absolute;
+            right: -16px;
+            color: #ef4444;
+            font-size: 8pt;
+            top: 1px;
+        }
+        
+        li strong {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+        
+        .nested-list {
+            margin-top: 8px;
+            margin-bottom: 4px;
+            padding-right: 15px;
+        }
+        
+        .nested-list li::before {
+            content: "•";
+            color: #94a3b8;
+            font-size: 10pt;
+            top: -1px;
+        }
+        
+        .nested-list li {
+            color: #94a3b8;
+            margin-bottom: 6px;
+        }
+
+        .status-badge {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            padding: 1px 8px;
+            border-radius: 12px;
+            font-size: 7.5pt;
+            margin-right: 5px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+            text-align: center;
+            font-size: 8pt;
+            color: #64748b;
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="glow-bg"></div>
+        <div class="glow-bg-right"></div>
+
+        <header>
+            <div class="logo-area">
+                <h2>TAHLEAGUE</h2>
+                <span>TV Show / Cooking Competition</span>
+            </div>
+            <div class="doc-type">لیست ملزومات کامل پیش‌تولید</div>
+        </header>
+
+        <div class="hero">
+            <h1>چک‌لیست تخصصی ملزومات و هماهنگی آفیش تولید</h1>
+            <div class="meta-info">
+                <span>پروژه: <strong>مسابقه تلویزیونی tahleague</strong></span>
+                <span>بخش: <strong>تولید، پشتیبانی فنی و لجستیک فاز میدانی</strong></span>
+            </div>
+            <div class="intro-text">
+                مستند پیش‌رو شامل لیست لوکیشن‌های نیازمند مجوز، کستینگ، پکیج کامل تجهیزات تصویر، نور، صدا، ملزومات پشتیبانی فنی (DIT)، مدیریت انرژی خیابانی و هماهنگی‌های لجستیکی مسابقه tahleague می‌باشد.
+            </div>
+        </div>
+
+        <!-- بخش اول -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۱</div>
+                <div class="card-title">لوکیشن‌ها و هماهنگی مجوزها</div>
+            </div>
+            <ul>
+                <li><strong>مجتمع‌های تجاری و فودکورت‌ها (نیازمند مجوز رسمی):</strong> نیایش مال، اوپال، سانا سنتر (بخش فودکورت با فضای باز رستورانی و فودکورت سقف بسته).</li>
+                <li><strong>کافه رستوران فکرکده ایران مال:</strong> <span class="status-badge">تایید شده شخصی</span> دارای سه لوکیشن مجزا شامل تراس، فودکورت و سالن دارک (Dark Room).</li>
+                <li><strong>لوکیشن‌های خیابانی و فضای باز (محیطی):</strong> خیابان فرشته تهران، میدان صنعت، معابر عمومی شهرک غرب و سعادت‌آباد.</li>
+            </ul>
+        </div>
+
+        <!-- بخش دوم -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۲</div>
+                <div class="card-title">کستینگ و منابع انسانی (Characters & Crew)</div>
+            </div>
+            <ul>
+                <li><strong>بازیگران و کارکترهای پروژه:</strong> نیاز به <strong>۸ نفر کارکتر کلیدی</strong> (تعدادی هماهنگ شده و الباقی در صورت نیاز توسط تیم تولید آفیش می‌شوند).</li>
+                <li><strong>دستیار تخصصی تصویر:</strong> نیاز به یک نفر دستیار فنی مسلط به مباحث تصویربرداری (بازه حضور: الزاما از روز <strong>شنبه</strong> جهت همراهی مداوم).</li>
+            </ul>
+        </div>
+
+        <!-- بخش سوم -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۳</div>
+                <div class="card-title">تجهیزات فنی تصویربرداری و حرکتی (Camera & Grip)</div>
+            </div>
+            <ul>
+                <li><strong>پکیج دوربین و ذخیره‌سازی:</strong> بدنه دوربین <strong>Sony Alpha 7S III</strong> (یک دستگاه)، کارت حافظه <strong>CFexpress 160GB</strong>، باتری اختصاصی (۳ عدد) به همراه شارژر.</li>
+                <li><strong>پکیج لنزها و فیلترها (Optics):</strong> لنز <strong>24-70mm</strong> (زوایای عمومی)، لنز <strong>70-200mm</strong> (کلوزآپ و لانگ‌شات)، لنز <strong>100mm Macro</strong> (ثبت جزییات فوکوس‌شده روی کارت‌ها) و فیلتر <strong>Variable ND</strong> متغیر.</li>
+                <li><strong>تجهیزات حرکتی:</strong> استابلایزر/گیمبال <strong>DJI Ronin</strong> و سه پایه هیدرولیک <strong>Sachtler</strong> نسخه سبک.</li>
+            </ul>
+        </div>
+
+        <!-- بخش چهارم -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۴</div>
+                <div class="card-title">تجهیزات نورپردازی و صدابرداری (Lighting & Audio)</div>
+            </div>
+            <ul>
+                <li><strong>تجهیزات مدیریت نور:</strong> رفلکتور عکاسی/فیلمبرداری استاندارد (۳ عدد) و نورهای پرتابل <strong>Nanlite 60</strong> (یک جفت / ۲ دستگاه).</li>
+                <li><strong>تجهیزات صدابرداری:</strong> پکیج میکروفون بی‌سیم <strong>Hollyland Lark M2</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- بخش پنجم (جدید) -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۵</div>
+                <div class="card-title">ملزومات پشتیبانی فنی و ذخیره‌سازی داده (DIT)</div>
+            </div>
+            <ul>
+                <li><strong>هارد پشتیبان (Backup Storage):</strong> یک عدد هارد اکسترنال پرسرعت (SSD یا HDD ضد ضربه با ظرفیت بالا) جهت آرشیو و بک‌آپ روزانه فرمت‌ها.</li>
+                <li><strong>لپ‌تاپ تولید:</strong> جهت تخلیه سریع و در لحظه کارت‌ها در لوکیشن میدانی، کنترل کیفیت فوکوس‌ها و مانیتورینگ اولیه صدا.</li>
+            </ul>
+        </div>
+
+        <!-- بخش ششم (جدید) -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۶</div>
+                <div class="card-title">مدیریت برق، انرژی و راهبری خیابانی</div>
+            </div>
+            <ul>
+                <li><strong>پاوربانک پرظرفیت:</strong> دو عدد پاوربانک فست‌شارژ جهت تغذیه اضطراری تجهیزات بیسیم و موبایل‌ها در لوکیشن‌های محیطی.</li>
+                <li><strong>توزیع الکتریکی:</strong> یک عدد سه راهی صنعتی طرح کله‌گاوی جهت انشعاب ایمن و مطمئن برق در ایستگاه‌های ثابت.</li>
+            </ul>
+        </div>
+
+        <!-- بخش هفتم (جدید) -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۷</div>
+                <div class="card-title">مدیریت تیم، لجستیک و کترینگ (Logistics)</div>
+            </div>
+            <ul>
+                <li><strong>پلاگین هماهنگی لوکیشن‌ها:</strong> تدوین جدول زمان‌بندی دقیق (تایم‌لاین حرکت) جهت هماهنگی ترافیکی معابر و جابه‌جایی بین مجتمع‌ها.</li>
+                <li><strong>ترانسفر و پذیرایی:</strong> کترینگ و آفیش روزانه تدارکات شامل تامین آب آشامیدنی و میان‌وعده برای ۸ نفر کارکتر، کارگردان و دستیار تصویر.</li>
+            </ul>
+        </div>
+
+        <!-- بخش هشتم (جدید) -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-num">۸</div>
+                <div class="card-title">تجهیزات جانبی کارگردانی و منشی صحنه</div>
+            </div>
+            <ul>
+                <li><strong>هدفون مانیتورینگ صدا:</strong> جهت کنترل دقیق سیگنال‌های دریافتی از هالی‌لند لارک و اطمینان از عدم وجود نویز محیطی در حین ضبط.</li>
+                <li><strong>برگه آفیش و رکورد (Script Supervisor Logs):</strong> جهت ثبت دقیق کلاکت‌ها، سکانس‌ها و جزییات هر برداشت برای تسهیل فاز تدوین.</li>
+            </ul>
+        </div>
+
+        <footer>
+            سند ملزومات جامع تولید مسابقه تلویزیونی tahleague - آژانس ساویس ستیا
+        </footer>
+    </div>
+
+</body>
+</html>
